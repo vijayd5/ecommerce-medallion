@@ -1,0 +1,49 @@
+object_type,layer,name,identifier,notes
+CATALOG,,ecommerce,ecommerce,Ecommerce medallion project catalog (notebook-driven ETL - no SDP pipeline)
+SCHEMA,bronze,bronze,ecommerce.bronze,Raw ingestion layer (string passthrough + ingest metadata)
+SCHEMA,silver,silver,ecommerce.silver,Cleansed/conformed layer
+SCHEMA,gold,gold,ecommerce.gold,Consumption layer (dims + fact + summary + analysis view)
+NOTEBOOK,,NB00_setup,/Users/vijaykumar.oracle@gmail.com/project_ecommerce/setup/NB00_setup,Project setup (catalog/schemas/volume creation)
+NOTEBOOK,,NB01_dim_bronze,/Users/vijaykumar.oracle@gmail.com/project_ecommerce/01_mediallion_processing_dim/NB01_dim_bronze,Bronze ingestion of dim CSVs (brz_* tables)
+NOTEBOOK,,NB01_dim_silver,/Users/vijaykumar.oracle@gmail.com/project_ecommerce/01_mediallion_processing_dim/NB01_dim_silver,Bronze-to-silver dim cleaning (brz_* to slv_*)
+NOTEBOOK,,NB01_dim_gold,/Users/vijaykumar.oracle@gmail.com/NB01_dim_gold,Gold dim masters (customer/products/date)
+NOTEBOOK,,NB01_orders_3_tiers,/Users/vijaykumar.oracle@gmail.com/NB01_orders_3_tiers,Orders fact 3-tier build (bronze brz_orders_items / silver slv_orders_items / gold gold_orders_items + gold_orders_summary); currently single-file read (1 day/104 rows) - full-year folder read still open
+NOTEBOOK,,NB01 Ecom_Views,/Users/vijaykumar.oracle@gmail.com/NB01 Ecom_Views,User self-built gold analysis views notebook
+TABLE,bronze,brz_brands,ecommerce.bronze.brz_brands,Brand dim raw
+TABLE,bronze,brz_campign,ecommerce.bronze.brz_campign,Campaign dim raw
+TABLE,bronze,brz_compaigns,ecommerce.bronze.brz_compaigns,Older/duplicate campaign table (spelling variant of brz_campign)
+TABLE,bronze,brz_categories,ecommerce.bronze.brz_categories,Category dim raw
+TABLE,bronze,brz_customer_rewards,ecommerce.bronze.brz_customer_rewards,Customer rewards raw
+TABLE,bronze,brz_customers,ecommerce.bronze.brz_customers,Customer dim raw (12 India-only rows with state column)
+TABLE,bronze,brz_date,ecommerce.bronze.brz_date,Date dimension raw
+TABLE,bronze,brz_exchange_rates,ecommerce.bronze.brz_exchange_rates,Monthly INR rates 2026 (48 rows = 12 months x USD/EUR/JPY/AUD; no INR row by design)
+TABLE,bronze,brz_orders_items,ecommerce.bronze.brz_orders_items,Order line items raw (user build; string passthrough incl. planted dirty values 530.48$ and 23%.94)
+TABLE,bronze,brz_products,ecommerce.bronze.brz_products,Product dim raw (PRD601 brand fixed to ZARAA)
+TABLE,silver,slv_brands,ecommerce.silver.slv_brands,Brand dim cleaned
+TABLE,silver,slv_campign,ecommerce.silver.slv_campign,Campaign dim cleaned (camp_date still string - known review item)
+TABLE,silver,slv_categories,ecommerce.silver.slv_categories,Category dim cleaned
+TABLE,silver,slv_customer_rewards,ecommerce.silver.slv_customer_rewards,Customer rewards cleaned
+TABLE,silver,slv_customers,ecommerce.silver.slv_customers,Customer dim cleaned (state -> state_name -> region_name enrichment downstream)
+TABLE,silver,slv_date,ecommerce.silver.slv_date,Date dim cleaned (Week_of_year strings not zero-padded - known review item)
+TABLE,silver,slv_exchange_rates,ecommerce.silver.slv_exchange_rates,Rates typed passthrough (period 2026-Q1-JAN format)
+TABLE,silver,slv_months,ecommerce.silver.slv_months,Month dim (period format JAN-Q1-2026 - differs from rates format)
+TABLE,silver,slv_orders_items,ecommerce.silver.slv_orders_items,Order fact cleaned; 25 cols incl. cal_date/cal_quarter/currency_int/currency_name/exch_rate_inr/net_amount_inr; currently 104 rows (1-day scope)
+TABLE,silver,slv_products,ecommerce.silver.slv_products,Product dim cleaned (18 rows)
+TABLE,gold,gold_customer_master,ecommerce.gold.gold_customer_master,Customer dim gold (12 rows - matches slv_customers)
+TABLE,gold,gold_products_master,ecommerce.gold.gold_products_master,Product dim gold (18 rows - PRD601 = ZARAA/Zara)
+TABLE,gold,gold_date_master,ecommerce.gold.gold_date_master,Date dim gold (365 rows 2026-01-01 to 2026-12-31 - dateid/month name/isweekend)
+TABLE,gold,gold_orders_items,ecommerce.gold.gold_orders_items,Order fact gold (net_amount_inr conversion + INR passthrough)
+TABLE,gold,gold_orders_summary,ecommerce.gold.gold_orders_summary,Order-grain gold summary
+VIEW,gold,order_items_detail_vw,ecommerce.gold.order_items_detail_vw,Line-item grain detail view (gold_orders_items LEFT JOIN customer + product masters)
+VOLUME,source_data,raw,/Volumes/ecommerce/source_data/raw,Managed volume holding source CSVs
+RAW_FILE,bronze,brands.csv,/Volumes/ecommerce/source_data/raw/brands.csv,Brand master
+RAW_FILE,bronze,campign.csv,/Volumes/ecommerce/source_data/raw/campign.csv,Campaign list
+RAW_FILE,bronze,categories.csv,/Volumes/ecommerce/source_data/raw/categories.csv,Category master
+RAW_FILE,bronze,customer_rewards.csv,/Volumes/ecommerce/source_data/raw/customer_rewards.csv,Customer rewards
+RAW_FILE,bronze,customers.csv,/Volumes/ecommerce/source_data/raw/customers.csv,Customer master (12 India-only customers)
+RAW_FILE,bronze,date_dimension.csv,/Volumes/ecommerce/source_data/raw/date_dimension.csv,Date dimension source (2026)
+RAW_FILE,bronze,products.csv,/Volumes/ecommerce/source_data/raw/products.csv,Product master
+RAW_FILE,bronze,Exchange_rates_INR.csv,/Volumes/ecommerce/source_data/raw/Exchange_rates_INR.csv,Monthly INR exchange rates 2026
+RAW_FILE,bronze,Exchange_rates_inr.csv,/Volumes/ecommerce/source_data/raw/Exchange_rates_inr.csv,Case-variant duplicate of Exchange_rates_INR.csv (same file on case-insensitive store)
+RAW_FILE,bronze,order_items/ (365 files),/Volumes/ecommerce/source_data/raw/order_items,Daily orders_2026-01-01.csv through orders_2026-12-31.csv (the 365 files in the file name)
+ALERT,,Free Credit Daily Usage Alert,/sql/alerts-v2/2542353362503542,Hourly alert: daily serverless DBUs > 150 (free-tier guardrail - not ETL-specific)

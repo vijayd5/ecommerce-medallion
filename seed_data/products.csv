@@ -1,0 +1,24 @@
+product_code,product_name,category_code,brand_code,color,size,weight_grams,length,width,rating
+PRD101,Air Zoom Running Shoes,SP,NIKE1,Black/White,10 US,280,30.5,11.0,4.7
+PRD102,Dri-FIT Training Jersey,SP,NIKE1,,L,150,72.0,54.0,4.5
+PRD103,Predator League Shin Guards,SP,ADIDS,Red/Black,M,120,18.0,10.5,4.3
+PRD104,Tiro 24 Training Pants,SP,ADIDS,Charcoal,M,310,102.0,38.0,4.6
+PRD201,MacBook Pro 16-inch M3,TC,APPLE,Space Gray,,2140,35.5,24.8,4.9
+PRD202,iPhone 17 Pro Max,TC,APPLE,Natural Titanium,6.9-inch,221,16.3,7.7,4.8
+PRD203,Galaxy S26 Ultra,TC,SMSNG,Phantom Black,6.8-inch,232,16.2,7.9,4.7
+PRD204,Galaxy Tab S10+,TC,SMSNG,Silver,12.4-inch,571,28.5,18.5,4.6
+PRD205,WH-1000XM5 Wireless Headphones,TC,SONYX,Midnight Blue,Standard,250,21.0,18.0,4.8
+PRD301,Coca-Cola Original Glass Bottle,BV,COCOA,Amber Glass,330 ml,510,6.5,6.5,4.8
+PRD302,Diet Coke Aluminum Can,BV,COCOA,Silver/Red,355 ml,375,6.0,6.0,4.4
+PRD303,Pepsi Regular PET Bottle,BV,PEPSI,Clear/Blue,500 ml,530,21.0,6.8,4.5
+PRD401,All-Weather Floor Mat Set,AU,TOYOT,Black,Universal/Custom,3400,75.0,50.0,4.6
+PRD402,OEM Cabin Air Filter,AU,TOYOT,White/Grey,Standard,220,21.5,19.5,4.7
+PRD403,M Performance Key Case,AU,BMWAG,Alcantara/Carbon,Standard,65,9.0,5.0,4.5
+PRD501,Slim Fit Cotton Chinos,FS,ZARAA,Beige,32x32,450,106.0,42.0,4.4
+PRD502,Oversized Knit Sweater,FS,ZARAA,Olive Green,M,580,68.0,58.0,4.6
+,OEM Cabin Air Filter,AU,TOYOT,White/Grey,Standard,220,21.5,19.5,4.7
+,M Performance Key Case,AU,BMWAG,Alcantara/Carbon,Standard,65,9.0,5.0,4.5
+,Slim Fit Cotton Chinos,FS,ZARAA,Beige,32x32,450,106.0,42.0,4.4
+,Oversized Knit Sweater,FS,ZARAA,Olive Green,M,580,68.0,58.0,4.6
+PRD601,AWS Cloud Limited time offer,FS,ZARAA,Cloud,32x32,450,106.0,42.,.
+PRD602,Data Bricks unlimited ,FS,,,,,.,.,
